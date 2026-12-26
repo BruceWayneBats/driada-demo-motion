@@ -2,7 +2,7 @@
 
 import { asset, readFolder, toSlug } from "./load";
 
-export type CategoryKind = "furniture" | "bath" | "moulding" | "lumber" | "board" | "panel" | "stairs" | "finish" | "paint";
+export type CategoryKind = "furniture" | "bath" | "moulding" | "lumber" | "board" | "panel" | "stairs" | "finish" | "paint" | "door" | "hooks" | "garden";
 
 export type Category = {
   slug: string;

@@ -1,7 +1,6 @@
 import type { CategoryKind } from "@/content/catalog";
 
-// Иллюстрация-заглушка вместо фото: текстура дерева + контур изделия.
-// Используется, пока у товара нет фотографий.
+// Анимированная обложка каталога и иллюстрация для товаров без фото.
 
 const tones = [
   ["#f3e6d1", "#e7d2b2"],
@@ -17,6 +16,32 @@ function hash(s: string) {
 }
 
 const shapes: Record<CategoryKind, React.ReactNode> = {
+  door: (
+    <g>
+      <path d="M136 227 V65 H264 V227 M115 227 H285" />
+      <rect x="148" y="77" width="104" height="150" rx="2" />
+      <path d="M163 92 H237 V142 H163 Z M163 172 H237 V212 H163 Z" opacity="0.6" />
+      <path d="M238 156 H219" />
+    </g>
+  ),
+  hooks: (
+    <g>
+      <rect x="92" y="103" width="216" height="12" rx="3" />
+      <path d="M105 115 V164 H295 V115" />
+      {[132, 178, 224, 270].map((x) => (
+        <path key={x} d={`M${x} 138 v46 a11 11 0 0 1 -22 0 v-6`} />
+      ))}
+    </g>
+  ),
+  garden: (
+    <g>
+      <path d="M87 228 H315 M149 228 L168 134 H232 L251 228 M150 134 L200 88 L250 134 Z" />
+      <path d="M188 228 V200 A12 12 0 0 1 212 200 V228" />
+      {[45, 135, 225, 315].map((angle) => (
+        <path key={angle} transform={`rotate(${angle} 200 122)`} d="M200 122 V36 H219 V94 H200 M200 55 H219 M200 75 H219" />
+      ))}
+    </g>
+  ),
   furniture: (
     <g>
       <rect x="110" y="120" width="180" height="14" rx="3" />

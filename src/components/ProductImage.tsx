@@ -18,9 +18,9 @@ export function ProductImage({
   priority?: boolean;
 }) {
   return (
-    <div className="zoom relative aspect-[4/3] overflow-hidden rounded-2xl bg-oak-50">
+    <div className={`zoom relative overflow-hidden rounded-2xl bg-oak-50 ${src ? "aspect-[56/75]" : "aspect-[4/3]"}`}>
       {src ? (
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image src={src} alt={alt} fill sizes={sizes} loading={priority ? "eager" : "lazy"} className="object-contain" />
       ) : (
         <WoodArt kind={kind} seed={seed} className="h-full w-full" />
       )}

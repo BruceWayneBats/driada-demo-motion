@@ -13,10 +13,9 @@ export function ProductCard({ product, category, index = 0 }: { product: Product
     >
       <Shared name={`img-${product.slug}`}>
         <ProductImage
-        src={product.images?.[0]}
-        alt={product.name}
-        kind={category.kind}
-        seed={product.slug}
+          alt={product.name}
+          kind={category.kind}
+          seed={product.slug}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
         />
       </Shared>

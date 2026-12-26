@@ -52,7 +52,7 @@ collections:
           - { name: name, label: Параметр (например «Порода»), widget: string }
           - { name: value, label: Значение (например «Сосна»), widget: string }
       - name: images
-        label: Фото (первое — главное). Без фото показывается рисунок-заглушка
+        label: Фото внутри товара (первое — главное)
         label_singular: фото
         widget: list
         required: false
@@ -74,10 +74,13 @@ collections:
       - { name: name, label: Название, widget: string }
       - { name: description, label: Описание, widget: text, required: false }
       - name: kind
-        label: Рисунок-заглушка (пока у товаров нет фото)
+        label: Анимированная обложка каталога
         widget: select
         default: furniture
         options:
+          - { label: Окна и двери, value: door }
+          - { label: Вешалки и полки, value: hooks }
+          - { label: Сад и отдых, value: garden }
           - { label: Мебель, value: furniture }
           - { label: Банная мебель, value: bath }
           - { label: Погонаж, value: moulding }
